@@ -1,9 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crypt</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="CriptoKey - criptografe e descriptografe textos diretamente no navegador."
+  >
+
+  <meta name="theme-color" content="#09090b">
+
+  <title>CriptoKey</title>
 
   <style>
     * {
@@ -12,151 +20,384 @@
       padding: 0;
     }
 
+    :root {
+      --bg: #070708;
+      --card: #0e0e11;
+      --card-2: #131316;
+      --border: #242428;
+      --text: #f5f5f5;
+      --muted: #85858d;
+      --success: #62df8b;
+      --error: #ff6868;
+    }
+
     body {
       min-height: 100vh;
+      background:
+        radial-gradient(
+          circle at top,
+          #16161b 0%,
+          #09090b 35%,
+          #050506 100%
+        );
+
+      color: var(--text);
+
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .logo {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #080808;
-      color: #fff;
-      font-family: Inter, Arial, sans-serif;
-      padding: 20px;
+      gap: 10px;
+
+      margin-bottom: 25px;
+
+      font-size: 26px;
+      font-weight: 750;
+      letter-spacing: -1px;
     }
 
-    .app {
-      width: 100%;
-      max-width: 700px;
-      background: #111;
-      border: 1px solid #252525;
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 20px 80px rgba(0, 0, 0, .5);
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      border-radius: 12px;
+
+      background: white;
+      color: black;
+
+      font-size: 20px;
+    }
+
+    .card {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255,255,255,.025),
+          transparent
+        ),
+        var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: 24px;
+
+      padding: 30px;
+
+      box-shadow:
+        0 30px 100px rgba(0,0,0,.45);
+    }
+
+    .header {
+      margin-bottom: 25px;
     }
 
     h1 {
-      font-size: 30px;
-      margin-bottom: 5px;
+      font-size: 28px;
+      letter-spacing: -1px;
+      margin-bottom: 7px;
     }
 
-    .subtitle {
-      color: #888;
-      margin-bottom: 25px;
+    .description {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-top: 20px;
     }
 
     label {
       display: block;
-      color: #aaa;
-      font-size: 14px;
-      margin: 18px 0 8px;
+      margin-bottom: 8px;
+
+      color: #b9b9c0;
+
+      font-size: 13px;
+      font-weight: 600;
     }
 
     textarea,
     input {
       width: 100%;
-      border: 1px solid #2b2b2b;
+
+      background: #08080a;
+
+      border: 1px solid #29292e;
+
+      border-radius: 13px;
+
+      color: white;
+
       outline: none;
-      background: #0a0a0a;
-      color: #fff;
-      border-radius: 12px;
-      padding: 14px;
+
       font-size: 15px;
-      transition: .2s;
+
+      transition:
+        border-color .2s,
+        box-shadow .2s,
+        background .2s;
     }
 
     textarea {
-      min-height: 150px;
+      min-height: 200px;
+
+      padding: 16px;
+
       resize: vertical;
-      font-family: monospace;
+
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+      line-height: 1.5;
+    }
+
+    input {
+      height: 52px;
+      padding: 0 90px 0 15px;
     }
 
     textarea:focus,
     input:focus {
-      border-color: #666;
+      border-color: #5b5b65;
+
+      box-shadow:
+        0 0 0 3px rgba(255,255,255,.035);
+
+      background: #0a0a0d;
     }
 
-    .password-box {
+    .password-wrapper {
       position: relative;
     }
 
-    .password-box input {
-      padding-right: 60px;
-    }
-
-    .show-password {
+    .password-toggle {
       position: absolute;
-      right: 12px;
+
+      right: 13px;
       top: 50%;
+
       transform: translateY(-50%);
-      border: none;
+
+      border: 0;
+
       background: transparent;
-      color: #aaa;
+
+      color: #8c8c94;
+
       cursor: pointer;
+
+      font-size: 12px;
+
+      padding: 8px;
     }
 
-    .buttons {
+    .actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+
+      grid-template-columns:
+        1fr 1fr;
+
       gap: 10px;
-      margin-top: 20px;
+
+      margin-top: 22px;
     }
 
     button {
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: 600;
-      transition: transform .15s, opacity .15s;
+      font-family: inherit;
     }
 
-    button:hover {
+    .action {
+      height: 50px;
+
+      border-radius: 13px;
+
+      border: 1px solid transparent;
+
+      cursor: pointer;
+
+      font-weight: 650;
+
+      font-size: 14px;
+
+      transition:
+        transform .15s,
+        background .2s,
+        border-color .2s,
+        opacity .2s;
+    }
+
+    .action:hover {
       transform: translateY(-2px);
     }
 
-    button:active {
+    .action:active {
       transform: scale(.98);
     }
 
     .encrypt {
+      background: #f4f4f5;
+      color: #09090b;
+    }
+
+    .encrypt:hover {
       background: white;
-      color: black;
     }
 
     .decrypt {
-      background: #242424;
+      background: #19191d;
+
+      color: #f2f2f2;
+
+      border-color: #2b2b30;
+    }
+
+    .decrypt:hover {
+      background: #202025;
+    }
+
+    .secondary-actions {
+      display: flex;
+
+      gap: 8px;
+
+      margin-top: 10px;
+    }
+
+    .secondary {
+      flex: 1;
+
+      height: 43px;
+
+      border-radius: 11px;
+
+      border: 1px solid #25252a;
+
+      background: #121215;
+
+      color: #a5a5ad;
+
+      cursor: pointer;
+
+      transition:
+        background .2s,
+        color .2s;
+    }
+
+    .secondary:hover {
+      background: #19191d;
       color: white;
     }
 
-    .copy {
-      width: 100%;
-      margin-top: 10px;
-      background: #191919;
-      color: #bbb;
-    }
-
     #status {
-      min-height: 22px;
-      margin-top: 15px;
-      color: #888;
-      font-size: 14px;
+      height: 20px;
+
+      margin-top: 16px;
+
+      font-size: 13px;
+
+      text-align: center;
+
+      color: var(--muted);
     }
 
-    .error {
-      color: #ff6565 !important;
+    #status.success {
+      color: var(--success);
     }
 
-    .success {
-      color: #68e58c !important;
+    #status.error {
+      color: var(--error);
     }
 
-    @media (max-width: 550px) {
-      .buttons {
+    .security {
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      flex-wrap: wrap;
+
+      gap: 8px;
+
+      border-top: 1px solid #202024;
+
+      margin-top: 20px;
+      padding-top: 20px;
+
+      color: #696970;
+
+      font-size: 11px;
+    }
+
+    .dot {
+      width: 3px;
+      height: 3px;
+
+      background: #45454b;
+
+      border-radius: 50%;
+    }
+
+    footer {
+      margin-top: 18px;
+
+      color: #4f4f55;
+
+      font-size: 11px;
+
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        align-items: flex-start;
+        padding: 15px;
+      }
+
+      .container {
+        margin-top: 25px;
+      }
+
+      .card {
+        padding: 20px;
+        border-radius: 18px;
+      }
+
+      .actions {
         grid-template-columns: 1fr;
       }
 
-      .app {
-        padding: 20px;
+      textarea {
+        min-height: 170px;
+      }
+
+      .secondary-actions {
+        flex-direction: column;
       }
     }
   </style>
@@ -164,252 +405,934 @@
 
 <body>
 
-<div class="app">
-  <h1>Crypt</h1>
-  <p class="subtitle">Criptografia local AES-256-GCM</p>
+  <main class="container">
 
-  <label for="text">Texto</label>
-  <textarea
-    id="text"
-    placeholder="Digite ou cole seu texto aqui..."
-  ></textarea>
+    <div class="logo">
+      <div class="logo-icon">
+        🔐
+      </div>
 
-  <label for="password">Senha</label>
+      CriptoKey
+    </div>
 
-  <div class="password-box">
-    <input
-      id="password"
-      type="password"
-      placeholder="Digite sua senha"
-      autocomplete="off"
-    />
+    <section class="card">
 
-    <button
-      class="show-password"
-      onclick="togglePassword()"
-      type="button"
-    >
-      mostrar
-    </button>
-  </div>
+      <div class="header">
+        <h1>Proteja seu texto</h1>
 
-  <div class="buttons">
-    <button class="encrypt" onclick="encryptText()">
-      🔒 Criptografar
-    </button>
+        <p class="description">
+          Criptografe e descriptografe textos usando uma senha.
+          Todo o processamento acontece diretamente no seu navegador.
+        </p>
+      </div>
 
-    <button class="decrypt" onclick="decryptText()">
-      🔓 Descriptografar
-    </button>
-  </div>
+      <div class="field">
 
-  <button class="copy" onclick="copyText()">
-    Copiar resultado
-  </button>
+        <label for="text">
+          Texto ou código CriptoKey
+        </label>
 
-  <div id="status"></div>
-</div>
+        <textarea
+          id="text"
+          spellcheck="false"
+          placeholder="Digite seu texto ou cole um código CK1..."
+        ></textarea>
+
+      </div>
+
+      <div class="field">
+
+        <label for="password">
+          Senha
+        </label>
+
+        <div class="password-wrapper">
+
+          <input
+            id="password"
+            type="password"
+            placeholder="Digite sua senha"
+            autocomplete="off"
+          >
+
+          <button
+            type="button"
+            class="password-toggle"
+            id="passwordToggle"
+          >
+            mostrar
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="actions">
+
+        <button
+          type="button"
+          class="action encrypt"
+          id="encryptButton"
+        >
+          🔒 Criptografar
+        </button>
+
+        <button
+          type="button"
+          class="action decrypt"
+          id="decryptButton"
+        >
+          🔓 Descriptografar
+        </button>
+
+      </div>
+
+      <div class="secondary-actions">
+
+        <button
+          type="button"
+          class="secondary"
+          id="copyButton"
+        >
+          Copiar
+        </button>
+
+        <button
+          type="button"
+          class="secondary"
+          id="clearButton"
+        >
+          Limpar
+        </button>
+
+      </div>
+
+      <div id="status"></div>
+
+      <div class="security">
+
+        <span>AES-256-GCM</span>
+
+        <span class="dot"></span>
+
+        <span>PBKDF2</span>
+
+        <span class="dot"></span>
+
+        <span>Processamento local</span>
+
+        <span class="dot"></span>
+
+        <span>Nenhum dado enviado</span>
+
+      </div>
+
+    </section>
+
+    <footer>
+      CriptoKey • Seus dados permanecem no seu dispositivo
+    </footer>
+
+  </main>
+
 
 <script>
-  const encoder = new TextEncoder();
-  const decoder = new TextDecoder();
+
+  /* ========================================
+     CONFIGURAÇÃO
+  ======================================== */
+
+  const PREFIX = "CK1:";
 
   const ITERATIONS = 250000;
 
+  const encoder = new TextEncoder();
+
+  const decoder = new TextDecoder();
+
+
+  const textInput =
+    document.getElementById("text");
+
+  const passwordInput =
+    document.getElementById("password");
+
+  const encryptButton =
+    document.getElementById("encryptButton");
+
+  const decryptButton =
+    document.getElementById("decryptButton");
+
+  const copyButton =
+    document.getElementById("copyButton");
+
+  const clearButton =
+    document.getElementById("clearButton");
+
+  const passwordToggle =
+    document.getElementById("passwordToggle");
+
+  const statusElement =
+    document.getElementById("status");
+
+
+  /* ========================================
+     BASE64
+  ======================================== */
+
   function bytesToBase64(bytes) {
+
     let binary = "";
 
-    for (const byte of bytes) {
-      binary += String.fromCharCode(byte);
+    const chunkSize = 0x8000;
+
+    for (
+      let i = 0;
+      i < bytes.length;
+      i += chunkSize
+    ) {
+
+      const chunk =
+        bytes.subarray(
+          i,
+          i + chunkSize
+        );
+
+      binary +=
+        String.fromCharCode(...chunk);
+
     }
 
     return btoa(binary);
+
   }
 
-  function base64ToBytes(base64) {
-    const binary = atob(base64);
-    const bytes = new Uint8Array(binary.length);
 
-    for (let i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
+  function base64ToBytes(base64) {
+
+    const binary =
+      atob(base64);
+
+    const bytes =
+      new Uint8Array(
+        binary.length
+      );
+
+    for (
+      let i = 0;
+      i < binary.length;
+      i++
+    ) {
+
+      bytes[i] =
+        binary.charCodeAt(i);
+
     }
 
     return bytes;
+
   }
 
-  async function deriveKey(password, salt) {
-    const passwordKey = await crypto.subtle.importKey(
-      "raw",
-      encoder.encode(password),
-      "PBKDF2",
-      false,
-      ["deriveKey"]
-    );
+
+  /* ========================================
+     DERIVAÇÃO DA CHAVE
+  ======================================== */
+
+  async function deriveKey(
+    password,
+    salt
+  ) {
+
+    const passwordMaterial =
+      await crypto.subtle.importKey(
+
+        "raw",
+
+        encoder.encode(password),
+
+        {
+          name: "PBKDF2"
+        },
+
+        false,
+
+        [
+          "deriveKey"
+        ]
+
+      );
+
 
     return crypto.subtle.deriveKey(
+
       {
         name: "PBKDF2",
-        salt,
-        iterations: ITERATIONS,
-        hash: "SHA-256"
+
+        salt: salt,
+
+        iterations:
+          ITERATIONS,
+
+        hash:
+          "SHA-256"
       },
-      passwordKey,
+
+      passwordMaterial,
+
       {
-        name: "AES-GCM",
-        length: 256
+        name:
+          "AES-GCM",
+
+        length:
+          256
       },
+
       false,
-      ["encrypt", "decrypt"]
+
+      [
+        "encrypt",
+        "decrypt"
+      ]
+
     );
+
   }
+
+
+  /* ========================================
+     CRIPTOGRAFAR
+  ======================================== */
 
   async function encryptText() {
-    const text = document.getElementById("text").value;
-    const password = document.getElementById("password").value;
 
-    if (!text) {
-      setStatus("Digite algum texto primeiro.", true);
-      return;
-    }
-
-    if (!password) {
-      setStatus("Digite uma senha.", true);
-      return;
-    }
-
-    try {
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-
-      const key = await deriveKey(password, salt);
-
-      const encrypted = await crypto.subtle.encrypt(
-        {
-          name: "AES-GCM",
-          iv
-        },
-        key,
-        encoder.encode(text)
-      );
-
-      const payload = {
-        v: 1,
-        salt: bytesToBase64(salt),
-        iv: bytesToBase64(iv),
-        data: bytesToBase64(new Uint8Array(encrypted))
-      };
-
-      const result =
-        "CRYPT1:" +
-        bytesToBase64(
-          encoder.encode(JSON.stringify(payload))
-        );
-
-      document.getElementById("text").value = result;
-
-      setStatus("Texto criptografado com sucesso.");
-    } catch (error) {
-      console.error(error);
-      setStatus("Erro ao criptografar.", true);
-    }
-  }
-
-  async function decryptText() {
-    const encryptedText =
-      document.getElementById("text").value.trim();
+    const text =
+      textInput.value;
 
     const password =
-      document.getElementById("password").value;
+      passwordInput.value;
 
-    if (!encryptedText) {
-      setStatus("Cole o texto criptografado.", true);
+
+    if (!text.trim()) {
+
+      showStatus(
+        "Digite algum texto.",
+        "error"
+      );
+
       return;
+
     }
+
 
     if (!password) {
-      setStatus("Digite a senha.", true);
+
+      showStatus(
+        "Digite uma senha.",
+        "error"
+      );
+
+      passwordInput.focus();
+
       return;
+
     }
 
-    if (!encryptedText.startsWith("CRYPT1:")) {
-      setStatus("Esse texto não parece ter sido gerado por este site.", true);
-      return;
-    }
+
+    setLoading(
+      encryptButton,
+      true,
+      "Criptografando..."
+    );
+
 
     try {
-      const encodedPayload =
-        encryptedText.slice("CRYPT1:".length);
 
-      const payloadJSON = decoder.decode(
-        base64ToBytes(encodedPayload)
+      /*
+        Salt aleatório.
+
+        Faz com que a mesma senha
+        gere chaves derivadas diferentes.
+      */
+
+      const salt =
+        crypto.getRandomValues(
+          new Uint8Array(16)
+        );
+
+
+      /*
+        IV único para AES-GCM.
+      */
+
+      const iv =
+        crypto.getRandomValues(
+          new Uint8Array(12)
+        );
+
+
+      const key =
+        await deriveKey(
+          password,
+          salt
+        );
+
+
+      const encrypted =
+        await crypto.subtle.encrypt(
+
+          {
+            name:
+              "AES-GCM",
+
+            iv:
+              iv
+          },
+
+          key,
+
+          encoder.encode(text)
+
+        );
+
+
+      /*
+        Guardamos:
+
+        versão
+        salt
+        IV
+        conteúdo criptografado
+
+        O salt e o IV NÃO precisam
+        ser secretos.
+      */
+
+      const payload = {
+
+        v: 1,
+
+        i: ITERATIONS,
+
+        s:
+          bytesToBase64(
+            salt
+          ),
+
+        iv:
+          bytesToBase64(
+            iv
+          ),
+
+        d:
+          bytesToBase64(
+            new Uint8Array(
+              encrypted
+            )
+          )
+
+      };
+
+
+      const payloadBytes =
+        encoder.encode(
+          JSON.stringify(
+            payload
+          )
+        );
+
+
+      const result =
+        PREFIX +
+        bytesToBase64(
+          payloadBytes
+        );
+
+
+      textInput.value =
+        result;
+
+
+      showStatus(
+        "Texto criptografado com sucesso.",
+        "success"
       );
 
-      const payload = JSON.parse(payloadJSON);
+    }
 
-      const salt = base64ToBytes(payload.salt);
-      const iv = base64ToBytes(payload.iv);
-      const data = base64ToBytes(payload.data);
+    catch (error) {
 
-      const key = await deriveKey(password, salt);
-
-      const decrypted = await crypto.subtle.decrypt(
-        {
-          name: "AES-GCM",
-          iv
-        },
-        key,
-        data
-      );
-
-      document.getElementById("text").value =
-        decoder.decode(decrypted);
-
-      setStatus("Texto descriptografado com sucesso.");
-    } catch (error) {
       console.error(error);
 
-      setStatus(
-        "Senha incorreta ou texto criptografado inválido.",
-        true
+      showStatus(
+        "Não foi possível criptografar.",
+        "error"
       );
+
     }
+
+    finally {
+
+      setLoading(
+        encryptButton,
+        false,
+        "🔒 Criptografar"
+      );
+
+    }
+
   }
 
-  async function copyText() {
-    const text = document.getElementById("text").value;
 
-    if (!text) {
-      setStatus("Não tem nada para copiar.", true);
+  /* ========================================
+     DESCRIPTOGRAFAR
+  ======================================== */
+
+  async function decryptText() {
+
+    const encryptedText =
+      textInput
+        .value
+        .trim();
+
+    const password =
+      passwordInput.value;
+
+
+    if (!encryptedText) {
+
+      showStatus(
+        "Cole um código CriptoKey.",
+        "error"
+      );
+
       return;
+
     }
+
+
+    if (!password) {
+
+      showStatus(
+        "Digite a senha.",
+        "error"
+      );
+
+      passwordInput.focus();
+
+      return;
+
+    }
+
+
+    if (
+      !encryptedText
+        .startsWith(PREFIX)
+    ) {
+
+      showStatus(
+        "Esse não é um código CriptoKey válido.",
+        "error"
+      );
+
+      return;
+
+    }
+
+
+    setLoading(
+      decryptButton,
+      true,
+      "Descriptografando..."
+    );
+
 
     try {
-      await navigator.clipboard.writeText(text);
-      setStatus("Copiado para a área de transferência.");
-    } catch {
-      setStatus("Não consegui copiar automaticamente.", true);
+
+      const encoded =
+        encryptedText.slice(
+          PREFIX.length
+        );
+
+
+      const payloadBytes =
+        base64ToBytes(
+          encoded
+        );
+
+
+      const payloadString =
+        decoder.decode(
+          payloadBytes
+        );
+
+
+      const payload =
+        JSON.parse(
+          payloadString
+        );
+
+
+      if (
+        payload.v !== 1 ||
+        !payload.s ||
+        !payload.iv ||
+        !payload.d
+      ) {
+
+        throw new Error(
+          "Formato inválido"
+        );
+
+      }
+
+
+      const salt =
+        base64ToBytes(
+          payload.s
+        );
+
+
+      const iv =
+        base64ToBytes(
+          payload.iv
+        );
+
+
+      const encryptedData =
+        base64ToBytes(
+          payload.d
+        );
+
+
+      const iterations =
+        Number.isInteger(payload.i)
+          ? payload.i
+          : ITERATIONS;
+
+
+      const passwordMaterial =
+        await crypto.subtle.importKey(
+
+          "raw",
+
+          encoder.encode(
+            password
+          ),
+
+          {
+            name:
+              "PBKDF2"
+          },
+
+          false,
+
+          [
+            "deriveKey"
+          ]
+
+        );
+
+
+      const key =
+        await crypto.subtle.deriveKey(
+
+          {
+            name:
+              "PBKDF2",
+
+            salt:
+              salt,
+
+            iterations:
+              iterations,
+
+            hash:
+              "SHA-256"
+          },
+
+          passwordMaterial,
+
+          {
+            name:
+              "AES-GCM",
+
+            length:
+              256
+          },
+
+          false,
+
+          [
+            "decrypt"
+          ]
+
+        );
+
+
+      const decrypted =
+        await crypto.subtle.decrypt(
+
+          {
+            name:
+              "AES-GCM",
+
+            iv:
+              iv
+          },
+
+          key,
+
+          encryptedData
+
+        );
+
+
+      const originalText =
+        decoder.decode(
+          decrypted
+        );
+
+
+      textInput.value =
+        originalText;
+
+
+      showStatus(
+        "Texto descriptografado com sucesso.",
+        "success"
+      );
+
     }
+
+    catch (error) {
+
+      console.error(error);
+
+      showStatus(
+        "Senha incorreta ou código inválido.",
+        "error"
+      );
+
+    }
+
+    finally {
+
+      setLoading(
+        decryptButton,
+        false,
+        "🔓 Descriptografar"
+      );
+
+    }
+
   }
+
+
+  /* ========================================
+     COPIAR
+  ======================================== */
+
+  async function copyText() {
+
+    const text =
+      textInput.value;
+
+
+    if (!text) {
+
+      showStatus(
+        "Não há nada para copiar.",
+        "error"
+      );
+
+      return;
+
+    }
+
+
+    try {
+
+      await navigator
+        .clipboard
+        .writeText(text);
+
+
+      showStatus(
+        "Copiado para a área de transferência.",
+        "success"
+      );
+
+    }
+
+    catch {
+
+      /*
+        Fallback para navegadores
+        onde Clipboard API não funciona.
+      */
+
+      textInput.select();
+
+      document.execCommand(
+        "copy"
+      );
+
+
+      showStatus(
+        "Copiado.",
+        "success"
+      );
+
+    }
+
+  }
+
+
+  /* ========================================
+     LIMPAR
+  ======================================== */
+
+  function clearEverything() {
+
+    textInput.value = "";
+
+    passwordInput.value = "";
+
+    statusElement.textContent = "";
+
+    statusElement.className = "";
+
+    textInput.focus();
+
+  }
+
+
+  /* ========================================
+     MOSTRAR / OCULTAR SENHA
+  ======================================== */
 
   function togglePassword() {
-    const input = document.getElementById("password");
-    const button = document.querySelector(".show-password");
 
-    if (input.type === "password") {
-      input.type = "text";
-      button.textContent = "ocultar";
-    } else {
-      input.type = "password";
-      button.textContent = "mostrar";
+    const visible =
+      passwordInput.type ===
+      "text";
+
+
+    passwordInput.type =
+      visible
+        ? "password"
+        : "text";
+
+
+    passwordToggle.textContent =
+      visible
+        ? "mostrar"
+        : "ocultar";
+
+  }
+
+
+  /* ========================================
+     STATUS
+  ======================================== */
+
+  function showStatus(
+    message,
+    type = ""
+  ) {
+
+    statusElement.textContent =
+      message;
+
+    statusElement.className =
+      type;
+
+  }
+
+
+  /* ========================================
+     LOADING DOS BOTÕES
+  ======================================== */
+
+  function setLoading(
+    button,
+    loading,
+    text
+  ) {
+
+    button.disabled =
+      loading;
+
+    button.textContent =
+      text;
+
+    button.style.opacity =
+      loading
+        ? ".6"
+        : "1";
+
+    button.style.cursor =
+      loading
+        ? "wait"
+        : "pointer";
+
+  }
+
+
+  /* ========================================
+     EVENTOS
+  ======================================== */
+
+  encryptButton.addEventListener(
+    "click",
+    encryptText
+  );
+
+
+  decryptButton.addEventListener(
+    "click",
+    decryptText
+  );
+
+
+  copyButton.addEventListener(
+    "click",
+    copyText
+  );
+
+
+  clearButton.addEventListener(
+    "click",
+    clearEverything
+  );
+
+
+  passwordToggle.addEventListener(
+    "click",
+    togglePassword
+  );
+
+
+  /*
+    Ctrl + Enter = criptografar
+  */
+
+  document.addEventListener(
+    "keydown",
+    event => {
+
+      if (
+        event.ctrlKey &&
+        event.key === "Enter"
+      ) {
+
+        encryptText();
+
+      }
+
     }
-  }
+  );
 
-  function setStatus(message, error = false) {
-    const status = document.getElementById("status");
-
-    status.textContent = message;
-    status.className = error ? "error" : "success";
-  }
 </script>
 
 </body>
